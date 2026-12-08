@@ -2,7 +2,6 @@ name: Waka Readme
 
 on:
   schedule:
-    # Runs once a day at 00:00 UTC
     - cron: '0 0 * * *'
   workflow_dispatch:
 
@@ -13,7 +12,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: athul/waka-readme@master
+      - uses: anmol098/waka-readme-stats@master
         with:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          API_BASE_URL: https://hackatime.hackclub.com/api/hackatime/v1
+          WAKATIME_API_URL: https://hackatime.hackclub.com/api/hackatime/v1
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
