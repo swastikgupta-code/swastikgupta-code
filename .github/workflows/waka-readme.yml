@@ -21,7 +21,7 @@ jobs:
           python3 - << 'EOF'
           import os, re, urllib.request, json
 
-          url = "https://hackatime.hackclub.com/api/v1/users/current/stats/last_7_days"
+          url = "https://hackatime.hackclub.com/api/hackatime/v1/users/current/stats/last_7_days"
           req = urllib.request.Request(url, headers={
               "Authorization": f"Bearer {os.environ['HACKATIME_API_KEY']}",
               "User-Agent": "GitHub-Actions-Hackatime-Readme"
