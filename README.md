@@ -11,6 +11,15 @@ I am Swastik Gupta a teen developer from India. My aim is to become a game devel
 I am experimenting with websites since i was in class 7th . I learned web dev from code with harry videos and made websites using acode since i did not have laptop at that time. I learned unity after web dev to make games in father's old laptop and made various small games like ping pong i have lost their data since i did not know much about github and publishing at that time. In 10th, i got my own laptop and since then i have made various games and even worked to with a team to make a full flegded 3d horror and participated in Nopoly's game jam . In summer of class 12th, I discovered hackclub and since then i have shipped 200+ hours to it making my finest games like [Magia Infinita](https://github.com/swastikgupta-code/Magia-Infinita), [RPS Extreme](https://github.com/swastikgupta-code/RPS-Extreme), [Dimensional Ruler](https://github.com/swastikgupta-code/Dimensional_ruler), etc and hope to make many more.
 ## My Hackatime
 <!--START_SECTION:waka-->
+```text
+Total Coding Time (Last 7 Days): 20 hrs 53 mins
+
+JavaScript     13 hrs 45 mins ███████████░░░░░░░░░  57.2%
+WGSL           9 hrs 35 mins  ████████░░░░░░░░░░░░  39.9%
+CSS            0 hrs 24 mins  ░░░░░░░░░░░░░░░░░░░░   1.7%
+HTML           0 hrs 12 mins  ░░░░░░░░░░░░░░░░░░░░   0.9%
+Markdown       0 hrs 5 mins   ░░░░░░░░░░░░░░░░░░░░   0.4%
+```
 <!--END_SECTION:waka-->
 ## Building
 Currently i am experimenting with shaders in webgpu and developing games like [Swastik's Showcase](https://github.com/swastikgupta-code/My_Portfolio),[Climber](https://github.com/swastikgupta-code/Climber) and [Fantigo](https://github.com/swastikgupta-code/fantigo).
