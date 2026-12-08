@@ -7,13 +7,62 @@ on:
 
 jobs:
   update-readme:
-    name: Update Readme with Metrics
+    name: Update Readme with Hackatime Stats
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: anmol098/waka-readme-stats@master
-        with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          WAKATIME_API_URL: https://hackatime.hackclub.com/api/hackatime/v1
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+      - uses: actions/checkout@v4
+
+      - name: Fetch Hackatime stats and update README
+        env:
+          HACKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: |
+          python3 - << 'EOF'
+          import os, re, urllib.request, json
+
+          url = "https://hackatime.hackclub.com/api/v1/users/current/stats/last_7_days"
+          req = urllib.request.Request(url, headers={
+              "Authorization": f"Bearer {os.environ['HACKATIME_API_KEY']}",
+              "User-Agent": "GitHub-Actions-Hackatime-Readme"
+          })
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              payload = json.loads(resp.read().decode())
+
+          data = payload.get("data", payload)
+          total = data.get("human_readable_total", "0 mins")
+          langs = data.get("languages", [])[:6]
+
+          lines = ["```text", f"Total Coding Time (Last 7 Days): {total}", ""]
+          for lang in langs:
+              name = lang.get("name", "Unknown")[:14].ljust(14)
+              time_txt = lang.get("text", "0 mins").ljust(14)
+              pct = float(lang.get("percent", 0))
+              filled = int(round(pct / 5))
+              bar = "█" * filled + "░" * (20 - filled)
+              lines.append(f"{name} {time_txt} {bar} {pct:5.1f}%")
+          if not langs:
+              lines.append("No coding activity recorded in the last 7 days.")
+          lines.append("```")
+
+          block = "<!--START_SECTION:waka-->\n" + "\n".join(lines) + "\n<!--END_SECTION:waka-->"
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+
+          updated = re.sub(
+              r"<!--START_SECTION:waka-->.*?<!--END_SECTION:waka-->",
+              block,
+              readme,
+              flags=re.DOTALL
+          )
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated)
+          EOF
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --staged --quiet || git commit -m "Update Hackatime stats"
+          git push
