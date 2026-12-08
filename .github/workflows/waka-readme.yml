@@ -21,7 +21,7 @@ jobs:
           python3 - << 'EOF'
           import os, re, urllib.request, json
 
-          url = "https://hackatime.hackclub.com/api/hackatime/v1/users/current/stats/last_7_days"
+          url = "https://hackatime.hackclub.com/api/hackatime/v1/users/current/stats/all_time"
           req = urllib.request.Request(url, headers={
               "Authorization": f"Bearer {os.environ['HACKATIME_API_KEY']}",
               "User-Agent": "GitHub-Actions-Hackatime-Readme"
@@ -33,7 +33,7 @@ jobs:
           total = data.get("human_readable_total", "0 mins")
           langs = data.get("languages", [])[:6]
 
-          lines = ["```text", f"Total Coding Time (Last 7 Days): {total}", ""]
+          lines = ["```text", f"Total Coding Time (All Time): {total}", ""]
           for lang in langs:
               name = lang.get("name", "Unknown")[:14].ljust(14)
               time_txt = lang.get("text", "0 mins").ljust(14)
@@ -42,7 +42,7 @@ jobs:
               bar = "█" * filled + "░" * (20 - filled)
               lines.append(f"{name} {time_txt} {bar} {pct:5.1f}%")
           if not langs:
-              lines.append("No coding activity recorded in the last 7 days.")
+              lines.append("No coding activity recorded yet.")
           lines.append("```")
 
           block = "<!--START_SECTION:waka-->\n" + "\n".join(lines) + "\n<!--END_SECTION:waka-->"
