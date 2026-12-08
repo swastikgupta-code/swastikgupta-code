@@ -15,15 +15,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch Hackatime stats and update README
-        env:
-          HACKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
         run: |
           python3 - << 'EOF'
-          import os, re, urllib.request, json
+          import re, urllib.request, json
 
-          url = "https://hackatime.hackclub.com/api/hackatime/v1/users/current/stats/all_time"
+          url = "https://hackatime.hackclub.com/api/v1/users/Swastik/stats"
           req = urllib.request.Request(url, headers={
-              "Authorization": f"Bearer {os.environ['HACKATIME_API_KEY']}",
               "User-Agent": "GitHub-Actions-Hackatime-Readme"
           })
           with urllib.request.urlopen(req, timeout=30) as resp:
