@@ -33,6 +33,7 @@ You can play my games at [itch](https://swastik-gupta.itch.io/)
 - [Magia Infinita](https://swastik-gupta.itch.io/magia-infinita)
 - [RPS Extreme](https://swastik-gupta.itch.io/rps-extreme)
 - [Dimensional Ruler](https://github.com/swastikgupta-code/Dimensional_ruler/releases/tag/v1.0.0)
+- [Fantigo](https://swastikgupta-code.github.io/fantigo/)
 <!--
 **swastikgupta-code/swastikgupta-code** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
