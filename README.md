@@ -12,13 +12,13 @@ I am experimenting with websites since i was in class 7th . I learned web dev fr
 ## My Hackatime
 <!--START_SECTION:waka-->
 ```text
-Total Coding Time (All Time): 275h 53m 4s
+Total Coding Time (All Time): 276h 23m 46s
 
-GDScript3      94h 50m        ███████░░░░░░░░░░░░░  34.4%
-Godot Resource 73h 32m        █████░░░░░░░░░░░░░░░  26.7%
-JavaScript     45h 43m        ███░░░░░░░░░░░░░░░░░  16.6%
+GDScript3      94h 50m        ███████░░░░░░░░░░░░░  34.3%
+Godot Resource 73h 32m        █████░░░░░░░░░░░░░░░  26.6%
+JavaScript     45h 50m        ███░░░░░░░░░░░░░░░░░  16.6%
 Python         43h 3m         ███░░░░░░░░░░░░░░░░░  15.6%
-WGSL           33h 36m        ██░░░░░░░░░░░░░░░░░░  12.2%
+WGSL           34h 4m         ██░░░░░░░░░░░░░░░░░░  12.3%
 GLSL           15h 41m        █░░░░░░░░░░░░░░░░░░░   5.7%
 ```
 <!--END_SECTION:waka-->
